@@ -11,7 +11,7 @@ When you request an OTP, you'll see:
 ============================================================
 📱 SMS RECOVERY - OTP SENT
 ============================================================
-Phone: 01027935102
+Phone: <admin-phone>
 OTP Code: 123456
 Expires: 2/14/2026, 3:45:00 PM
 ============================================================
@@ -19,7 +19,7 @@ Expires: 2/14/2026, 3:45:00 PM
 
 ## Production Setup (Real SMS)
 
-To send actual SMS messages to the phone number `01027935102`, follow these steps:
+To send actual SMS messages to the phone number `<admin-phone>`, follow these steps:
 
 ### Step 1: Create Twilio Account
 
@@ -47,7 +47,7 @@ Edit `helal-store/.env.local` and add:
 # Existing variables...
 NEXT_PUBLIC_SUPABASE_URL=your_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key
-ADMIN_PHONE=01027935102
+ADMIN_PHONE=<admin-phone>
 JWT_SECRET=your_secret
 
 # Add these Twilio variables:
@@ -58,8 +58,8 @@ TWILIO_PHONE_NUMBER=+1234567890
 
 **Important**: 
 - `TWILIO_PHONE_NUMBER` is YOUR Twilio number (the one you bought)
-- `ADMIN_PHONE` is the recipient (01027935102)
-- Make sure `ADMIN_PHONE` is in international format: `+201027935102`
+- `ADMIN_PHONE` is the recipient (<admin-phone>)
+- Make sure `ADMIN_PHONE` is in international format: `<admin-phone-international>`
 
 ### Step 4: Update the Code
 
@@ -122,7 +122,7 @@ npm install twilio
 
 4. Click "Forgot Password?"
 
-5. Check your phone (01027935102) for SMS
+5. Check your phone (<admin-phone>) for SMS
 
 6. Enter the OTP code
 
@@ -134,14 +134,14 @@ Make sure the admin phone is in international format:
 
 ```env
 # ❌ Wrong
-ADMIN_PHONE=01027935102
+ADMIN_PHONE=<admin-phone>
 
 # ✅ Correct
-ADMIN_PHONE=+201027935102
+ADMIN_PHONE=<admin-phone-international>
 ```
 
 Egypt country code is `+20`, so:
-- `01027935102` becomes `+201027935102`
+- `<admin-phone>` becomes `<admin-phone-international>`
 
 ## Twilio Free Trial Limitations
 
@@ -154,7 +154,7 @@ With a free trial account:
 To verify the admin phone:
 1. Go to Twilio Console
 2. Phone Numbers → Manage → Verified Caller IDs
-3. Add `+201027935102`
+3. Add `<admin-phone-international>`
 4. Twilio will send a verification code
 5. Enter the code to verify
 
@@ -185,7 +185,7 @@ npm install twilio
 ```
 
 ### Error: "Invalid phone number"
-**Solution**: Use international format `+201027935102`
+**Solution**: Use international format `<admin-phone-international>`
 
 ### Error: "Unable to create record"
 **Solution**: 
@@ -241,7 +241,7 @@ For a small clothing store:
 2. ✅ Get Account SID, Auth Token, Phone Number
 3. ✅ Add to `.env.local`
 4. ✅ Uncomment Twilio code in `auth.ts`
-5. ✅ Format admin phone: `+201027935102`
+5. ✅ Format admin phone: `<admin-phone-international>`
 6. ✅ Verify phone (free trial only)
 7. ✅ Test the OTP flow
 
