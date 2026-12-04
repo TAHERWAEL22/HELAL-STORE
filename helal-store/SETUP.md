@@ -24,7 +24,7 @@ NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 
 # Admin Configuration
-ADMIN_PHONE=01027935102
+ADMIN_PHONE=<admin-phone>
 JWT_SECRET=your_secure_jwt_secret_key_here
 
 # Optional: Twilio SMS (for production)
@@ -52,7 +52,7 @@ node scripts/seed-admin.js
 **Default Admin Credentials:**
 - Username: `admin`
 - Password: `123456`
-- Recovery Phone: `01027935102`
+- Recovery Phone: `<admin-phone>`
 
 ### 5. Start the Server
 
@@ -81,7 +81,7 @@ The server will start on **http://localhost:3000**
 
 ### 2. Password Recovery (SMS OTP)
 - If wrong password is entered, click "Forgot Password"
-- OTP is sent to: `01027935102`
+- OTP is sent to: `<admin-phone>`
 - OTP is displayed in server console (for development)
 - Valid for 5 minutes
 
