@@ -155,8 +155,8 @@ NEXT_PUBLIC_SUPABASE_URL=your_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_key
 
 # Admin Security
-ADMIN_PASSWORD=HELAL2000
-ADMIN_PHONE=01027935102
+ADMIN_PASSWORD=<your-admin-password>
+ADMIN_PHONE=<admin-phone>
 JWT_SECRET=your_secret
 
 # Twilio (optional)
@@ -378,8 +378,8 @@ TWILIO_PHONE_NUMBER=your_number
 
 **Admin Credentials:**
 - Username: `admin`
-- Password: `HELAL2000`
-- Phone: `01027935102`
+- Password: `<your-admin-password>`
+- Phone: `<admin-phone>`
 
 **Access URLs:**
 - Home: `http://localhost:3000`
