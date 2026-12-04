@@ -1,6 +1,6 @@
 'use server';
 
-import { supabase } from '@/utils/supabase/client';
+import { supabaseAdmin as supabase } from '@/utils/supabase/admin';
 import { getSession } from '@/lib/auth';
 import { revalidatePath } from 'next/cache';
 
