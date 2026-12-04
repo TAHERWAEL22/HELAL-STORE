@@ -13,7 +13,7 @@ This is your complete e-commerce platform with enterprise-grade security and adv
 npm run dev
 ```
 Then go to: `http://localhost:3000/admin/login`  
-Password: `HELAL2000`
+Password: `<your-admin-password>`
 
 ### Option 2: First Time Setup (5 minutes)
 See **[QUICK_START.md](QUICK_START.md)** for step-by-step instructions.
@@ -71,8 +71,8 @@ See **[QUICK_START.md](QUICK_START.md)** for step-by-step instructions.
 ## 🔑 Admin Access
 
 **URL:** `http://localhost:3000/admin/login`  
-**Password:** `HELAL2000`  
-**Phone:** `01027935102` (for OTP recovery)
+**Password:** `<your-admin-password>`  
+**Phone:** `<admin-phone>` (for OTP recovery)
 
 ---
 
@@ -120,7 +120,7 @@ If any of these are missing, see **[QUICK_START.md](QUICK_START.md)**
 cd helal-store
 npm run setup:db
 ```
-Then use password: `HELAL2000`
+Then use password: `<your-admin-password>`
 
 ### Server won't start?
 ```bash
@@ -161,8 +161,8 @@ See the **Troubleshooting** section in [COMPLETE_GUIDE.md](COMPLETE_GUIDE.md)
 **Products Page:** `http://localhost:3000/products`  
 **About Page:** `http://localhost:3000/about`  
 
-**Password:** `HELAL2000`  
-**Phone:** `01027935102`  
+**Password:** `<your-admin-password>`  
+**Phone:** `<admin-phone>`  
 
 ---
 
