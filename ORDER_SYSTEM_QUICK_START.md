@@ -319,7 +319,7 @@ npm run dev
 **Test Script:** `npm run test:order` (in helal-store folder)  
 **Migration File:** `helal-store/migration_orders_system.sql`  
 
-**Admin Password:** `HELAL2000`  
+**Admin Password:** `<your-admin-password>`  
 **Test Email:** `test@example.com`  
 
 ---
