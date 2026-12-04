@@ -2,7 +2,7 @@
 
 ## ✅ الحالة: نظام مصادقة محمي بأعلى معايير الأمان
 
-**كلمة المرور الجديدة**: `HELAL2000`  
+**كلمة المرور الجديدة**: `<your-admin-password>`  
 **مستوى الأمان**: Enterprise-Grade Security  
 **معايير الحماية**: OWASP Top 10 Compliant
 
@@ -23,7 +23,7 @@ const password = process.env.ADMIN_PASSWORD; // من Environment Variable
 ```
 
 **الملف المحدث:**
-- `.env.local` - إضافة `ADMIN_PASSWORD=HELAL2000`
+- `.env.local` - إضافة `ADMIN_PASSWORD=<your-admin-password>`
 
 **الفوائد:**
 - ✅ لا توجد كلمات مرور في الكود المصدري
@@ -224,7 +224,7 @@ Error: Invalid credentials (رسالة عامة)
 
 ### 1. `.env.local`
 ```env
-ADMIN_PASSWORD=HELAL2000  # ← جديد
+ADMIN_PASSWORD=<your-admin-password>  # ← جديد
 ```
 
 ### 2. `src/app/actions/auth.ts`
@@ -299,7 +299,7 @@ ADMIN_PASSWORD=HELAL2000  # ← جديد
 ### Test 1: تسجيل دخول ناجح
 ```bash
 1. افتح: http://localhost:3000/admin/login
-2. أدخل: HELAL2000
+2. أدخل: <your-admin-password>
 3. ✅ يجب أن تنجح
 ```
 
@@ -313,7 +313,7 @@ ADMIN_PASSWORD=HELAL2000  # ← جديد
 
 ### Test 3: Input Sanitization
 ```bash
-1. أدخل: "  HELAL2000  " (مع مسافات)
+1. أدخل: "  <your-admin-password>  " (مع مسافات)
 2. ✅ يجب أن تنجح (المسافات تُزال)
 ```
 
@@ -413,7 +413,7 @@ server {
 
 ### كلمة المرور الجديدة:
 ```
-HELAL2000
+<your-admin-password>
 ```
 
 ### تحديث قاعدة البيانات:
@@ -434,7 +434,7 @@ npm run setup:db
 - `TESTING_GUIDE.md`
 - وغيرها...
 
-**ملاحظة:** هذه مجرد أمثلة توضيحية، الكلمة الفعلية الآن هي `HELAL2000`
+**ملاحظة:** هذه مجرد أمثلة توضيحية، الكلمة الفعلية الآن هي `<your-admin-password>`
 
 ---
 
