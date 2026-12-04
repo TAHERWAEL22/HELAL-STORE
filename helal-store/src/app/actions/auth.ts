@@ -13,7 +13,8 @@ import crypto from 'crypto';
 const loginAttempts = new Map<string, { count: number; blockedUntil: number }>();
 
 // Store OTPs temporarily (in production, use Redis or database)
-const otpStore = new Map<string, { otp: string; expires: number }>();
+const otpStore = new Map<string, { otp: string; expires: number; attempts: number }>();
+const MAX_OTP_ATTEMPTS = 5;
 
 /**
  * Constant-time string comparison to prevent timing attacks
@@ -206,7 +207,8 @@ export async function sendRecoveryOTP() {
   // Store OTP with 5-minute expiration
   otpStore.set('admin', {
     otp,
-    expires: Date.now() + 5 * 60 * 1000
+    expires: Date.now() + 5 * 60 * 1000,
+    attempts: 0
   });
 
   console.log(`\n${'='.repeat(60)}`);
@@ -258,9 +260,14 @@ export async function verifyOTP(rawOtp: string) {
     return { error: 'OTP expired. Please request a new one.', success: false };
   }
 
-  // Use constant-time comparison for OTP
+  // Use constant-time comparison for OTP, with a hard attempt cap
   if (!constantTimeCompare(otp, stored.otp)) {
-    // Add delay to prevent brute force
+    stored.attempts += 1;
+    if (stored.attempts >= MAX_OTP_ATTEMPTS) {
+      otpStore.delete('admin');
+      return { error: 'Too many wrong codes. Please request a new OTP.', success: false };
+    }
+    // Add delay to slow brute force
     await new Promise(resolve => setTimeout(resolve, 500));
     return { error: 'Invalid OTP. Please try again.', success: false };
   }

@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { placeOrder } from '@/app/actions/order';
+import { useCart } from '@/context/CartContext';
 import { ShoppingCart, CreditCard, Banknote, CheckCircle } from 'lucide-react';
 import toast, { Toaster } from 'react-hot-toast';
 
@@ -12,23 +13,7 @@ export default function CheckoutPage() {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderNumber, setOrderNumber] = useState('');
 
-  // Sample cart items (in real app, this would come from CartContext)
-  const [cartItems] = useState([
-    {
-      id: '1',
-      name: 'Sample Product 1',
-      price: 29.99,
-      quantity: 2,
-      image_url: 'https://via.placeholder.com/100'
-    },
-    {
-      id: '2',
-      name: 'Sample Product 2',
-      price: 49.99,
-      quantity: 1,
-      image_url: 'https://via.placeholder.com/100'
-    }
-  ]);
+  const { cart: cartItems, clearCart } = useCart();
 
   const totalPrice = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
@@ -45,12 +30,29 @@ export default function CheckoutPage() {
       if (result.success) {
         setOrderPlaced(true);
         setOrderNumber(result.order?.order_number || '');
+        clearCart();
         toast.success(result.message || 'Order placed successfully!');
       } else {
         toast.error(result.error || 'Failed to place order');
       }
     });
   };
+
+  if (!orderPlaced && cartItems.length === 0) {
+    return (
+      <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-4 text-center">
+        <ShoppingCart className="w-16 h-16 text-gray-500 mb-4" />
+        <h1 className="text-2xl font-bold text-white mb-2">Your cart is empty</h1>
+        <p className="text-gray-400 mb-6">Add some products before checking out.</p>
+        <button
+          onClick={() => router.push('/products')}
+          className="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-8 rounded-lg transition-colors"
+        >
+          Browse Products
+        </button>
+      </div>
+    );
+  }
 
   if (orderPlaced) {
     return (

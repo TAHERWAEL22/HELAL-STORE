@@ -14,27 +14,36 @@ import { getSession } from '@/lib/auth';
  */
 export async function placeOrder(formData: FormData) {
   try {
-    const customerName = formData.get('customer_name') as string;
-    const customerEmail = formData.get('customer_email') as string;
-    const customerPhone = formData.get('customer_phone') as string;
+    const customerName = ((formData.get('customer_name') as string) || '').trim();
+    const customerEmail = ((formData.get('customer_email') as string) || '').trim().toLowerCase();
+    const customerPhone = ((formData.get('customer_phone') as string) || '').trim();
     const itemsJson = formData.get('items') as string;
-    const totalPrice = parseFloat(formData.get('total_price') as string);
-    const paymentMethod = formData.get('payment_method') as string;
-    const notes = formData.get('notes') as string;
+    // NOTE: the client-sent total_price is ignored; the server recomputes it
+    // from the products table so it cannot be tampered with.
+    const paymentMethod = ((formData.get('payment_method') as string) || '').trim();
+    const notes = ((formData.get('notes') as string) || '').trim();
 
     // Validate required fields
-    if (!customerName || !customerEmail || !itemsJson || !totalPrice || !paymentMethod) {
+    if (!customerName || !customerEmail || !itemsJson || !paymentMethod) {
       return {
         success: false,
         error: 'Missing required fields'
       };
     }
 
+    // Basic format / length validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
+      return { success: false, error: 'Invalid email address' };
+    }
+    if (customerName.length > 200 || customerPhone.length > 40 || notes.length > 2000) {
+      return { success: false, error: 'One or more fields are too long' };
+    }
+
     // Parse items
-    let items;
+    let items: Array<{ id: string; quantity: number }>;
     try {
       items = JSON.parse(itemsJson);
-    } catch (e) {
+    } catch {
       return {
         success: false,
         error: 'Invalid items format'
@@ -48,19 +57,64 @@ export async function placeOrder(formData: FormData) {
         error: 'Cart is empty'
       };
     }
+    if (items.length > 50) {
+      return { success: false, error: 'Too many items in one order' };
+    }
+    for (const it of items) {
+      if (!it || typeof it.id !== 'string' ||
+          !Number.isInteger(it.quantity) || it.quantity < 1 || it.quantity > 999) {
+        return { success: false, error: 'Invalid item quantity' };
+      }
+    }
 
-    // Insert order
+    // Price every item from the database; never trust client prices.
+    const ids = Array.from(new Set(items.map((i) => i.id)));
+    const { data: products, error: prodError } = await supabase
+      .from('products')
+      .select('id, name, price, current_stock, image_url')
+      .in('id', ids);
+
+    if (prodError) {
+      console.error('Product lookup error:', prodError);
+      return { success: false, error: 'Failed to validate cart items' };
+    }
+
+    const byId = new Map((products || []).map((pr) => [pr.id, pr] as const));
+    let serverTotal = 0;
+    const orderItems: Array<{ id: string; name: string; price: number; quantity: number; image_url: string | null }> = [];
+
+    for (const it of items) {
+      const product = byId.get(it.id);
+      if (!product) {
+        return { success: false, error: 'A product in your cart is no longer available' };
+      }
+      const stock = typeof product.current_stock === 'number' ? product.current_stock : null;
+      if (stock !== null && stock < it.quantity) {
+        return { success: false, error: `Not enough stock for ${product.name}` };
+      }
+      serverTotal += Number(product.price) * it.quantity;
+      orderItems.push({
+        id: product.id,
+        name: product.name,
+        price: Number(product.price),
+        quantity: it.quantity,
+        image_url: product.image_url ?? null
+      });
+    }
+    serverTotal = Math.round(serverTotal * 100) / 100;
+
+    // Insert order with the server-computed items and total
     const { data, error } = await supabase
       .from('orders')
       .insert({
-        customer_name: customerName.trim(),
-        customer_email: customerEmail.trim().toLowerCase(),
-        customer_phone: customerPhone?.trim() || null,
-        items,
-        total_price: totalPrice,
+        customer_name: customerName,
+        customer_email: customerEmail,
+        customer_phone: customerPhone || null,
+        items: orderItems,
+        total_price: serverTotal,
         payment_method: paymentMethod,
         status: 'Pending',
-        notes: notes?.trim() || null
+        notes: notes || null
       })
       .select()
       .single();
@@ -73,19 +127,23 @@ export async function placeOrder(formData: FormData) {
       };
     }
 
-    // Update product stock
-    for (const item of items) {
-      const { error: stockError } = await supabase
-        .from('products')
-        .update({
-          current_stock: supabase.raw(`current_stock - ${item.quantity}`),
-          quantity: supabase.raw(`quantity - ${item.quantity}`),
-          last_updated: new Date().toISOString()
-        })
-        .eq('id', item.id);
+    // Decrement product stock (read-then-write; an atomic RPC would be better at scale)
+    for (const it of items) {
+      const product = byId.get(it.id);
+      if (product && typeof product.current_stock === 'number') {
+        const newStock = product.current_stock - it.quantity;
+        const { error: stockError } = await supabase
+          .from('products')
+          .update({
+            current_stock: newStock,
+            quantity: newStock,
+            last_updated: new Date().toISOString()
+          })
+          .eq('id', it.id);
 
-      if (stockError) {
-        console.error('Stock update error:', stockError);
+        if (stockError) {
+          console.error('Stock update error:', stockError);
+        }
       }
     }
 

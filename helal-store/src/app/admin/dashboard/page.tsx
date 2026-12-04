@@ -3,7 +3,6 @@ import AdminDashboard from '@/components/AdminDashboard';
 import OrdersManagement from '@/components/OrdersManagement';
 import { Product } from '@/types';
 import { Order } from '@/types/order';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export const revalidate = 0; // Disable cache for admin dashboard
 

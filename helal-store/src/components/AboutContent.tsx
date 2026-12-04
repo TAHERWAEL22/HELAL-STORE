@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Shield, Zap, Award, Cpu, Lock, TrendingUp, Heart, Users, Target, Sparkles, Code, ShoppingBag } from 'lucide-react';
+import { Shield, Zap, Award, Cpu, Lock, TrendingUp, Heart, Users, Sparkles, Code, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import Navbar from './Navbar';
 

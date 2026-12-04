@@ -52,7 +52,7 @@ export default function AdminLogin() {
           setShowRecovery(true);
         }
       }
-    } catch (err) {
+    } catch {
       setError('An error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -94,7 +94,7 @@ export default function AdminLogin() {
       } else {
         setError(res.error || 'Invalid OTP');
       }
-    } catch (err) {
+    } catch {
       setError('An error occurred. Please try again.');
     } finally {
       setLoading(false);
@@ -163,7 +163,7 @@ export default function AdminLogin() {
                   className="w-full py-3 bg-red-500 text-white font-bold rounded-lg hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2"
                 >
                   <AlertCircle size={20} />
-                  Recover via OTP (SMS to <admin-phone>)
+                  Recover via OTP (SMS to your admin phone)
                 </button>
               </motion.div>
             )}
@@ -185,7 +185,7 @@ export default function AdminLogin() {
                 Enter 6-Digit OTP Code
               </label>
               <p className="text-xs text-gray-500 mb-3 text-center">
-                Check your phone (<admin-phone>) or server console
+                Check your phone or the server console
               </p>
               <input
                 type="text"
