@@ -10,7 +10,7 @@ const adminPhone = process.env.ADMIN_PHONE;
 console.log('Environment check:');
 console.log('Supabase URL:', supabaseUrl ? '✅ Set' : '❌ Missing');
 console.log('Supabase Key:', supabaseKey ? '✅ Set' : '❌ Missing');
-console.log('Admin Phone:', adminPhone || '01027935102');
+console.log('Admin Phone:', adminPhone || '');
 
 if (!supabaseUrl || !supabaseKey) {
   console.error('\n❌ Missing Supabase credentials in .env.local');
@@ -25,7 +25,7 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 async function seedAdmin() {
   const username = 'admin';
   const password = '123456';
-  const phone = adminPhone || '01027935102';
+  const phone = adminPhone || '';
 
   console.log('\n🌱 Seeding admin user...');
   console.log('Username:', username);
