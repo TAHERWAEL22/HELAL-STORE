@@ -5,7 +5,7 @@ require('dotenv').config({ path: path.join(__dirname, '..', '.env.local') });
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const adminPhone = process.env.ADMIN_PHONE || '01027935102';
+const adminPhone = process.env.ADMIN_PHONE || '';
 
 console.log('\n🔧 Helal Store Database Setup');
 console.log('='.repeat(60));
@@ -49,7 +49,7 @@ async function setupDatabase() {
     console.log('\n👤 Step 2: Setting up admin user...');
     
     const username = 'admin';
-    const password = process.env.ADMIN_PASSWORD || 'HELAL2000';
+    const password = process.env.ADMIN_PASSWORD;
     
     // Hash password
     const salt = await bcrypt.genSalt(10);
