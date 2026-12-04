@@ -60,7 +60,7 @@ export default function AdminLogin() {
   };
 
   const handleRecoveryOTP = async () => {
-    setMessage('Sending OTP to 01027935102...');
+    setMessage('Sending OTP to <admin-phone>...');
     setError('');
     const res = await sendRecoveryOTP();
     if (res.success) {
@@ -163,7 +163,7 @@ export default function AdminLogin() {
                   className="w-full py-3 bg-red-500 text-white font-bold rounded-lg hover:bg-red-600 transition-colors shadow-lg flex items-center justify-center gap-2"
                 >
                   <AlertCircle size={20} />
-                  Recover via OTP (SMS to 01027935102)
+                  Recover via OTP (SMS to <admin-phone>)
                 </button>
               </motion.div>
             )}
@@ -185,7 +185,7 @@ export default function AdminLogin() {
                 Enter 6-Digit OTP Code
               </label>
               <p className="text-xs text-gray-500 mb-3 text-center">
-                Check your phone (01027935102) or server console
+                Check your phone (<admin-phone>) or server console
               </p>
               <input
                 type="text"
@@ -230,4 +230,4 @@ export default function AdminLogin() {
       </motion.div>
     </div>
   );
-}
+        }
