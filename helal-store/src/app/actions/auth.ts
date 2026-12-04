@@ -1,6 +1,6 @@
 'use server';
 
-import { supabase } from '@/utils/supabase/client';
+import { supabaseAdmin as supabase } from '@/utils/supabase/admin';
 import { setSession, clearSession } from '@/lib/auth';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
@@ -198,7 +198,7 @@ export async function loginAdmin(prevState: any, formData: FormData) {
 }
 
 export async function sendRecoveryOTP() {
-  const adminPhone = process.env.ADMIN_PHONE || '01027935102';
+  const adminPhone = process.env.ADMIN_PHONE || '';
   
   // Generate cryptographically secure 6-digit OTP
   const otp = crypto.randomInt(100000, 999999).toString();
