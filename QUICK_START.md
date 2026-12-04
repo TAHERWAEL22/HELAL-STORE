@@ -27,8 +27,8 @@ Edit `.env.local`:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-ADMIN_PASSWORD=HELAL2000
-ADMIN_PHONE=01027935102
+ADMIN_PASSWORD=<your-admin-password>
+ADMIN_PHONE=<admin-phone>
 JWT_SECRET=your_random_secret_key
 ```
 
@@ -62,7 +62,7 @@ npm run dev
 ### 7. Access Admin
 
 - URL: `http://localhost:3000/admin/login`
-- Password: `HELAL2000`
+- Password: `<your-admin-password>`
 
 ---
 
@@ -111,7 +111,7 @@ npm run dev
 
 **Can't login?**
 - Run: `npm run setup:db` in helal-store folder
-- Use password: `HELAL2000`
+- Use password: `<your-admin-password>`
 
 **Image upload fails?**
 - Create `product-images` bucket
