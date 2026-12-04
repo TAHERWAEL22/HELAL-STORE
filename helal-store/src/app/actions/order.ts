@@ -1,6 +1,7 @@
 'use server';
 
-import { supabase } from '@/utils/supabase/client';
+import { supabase as supabaseAnon } from '@/utils/supabase/client';
+import { supabaseAdmin as supabase } from '@/utils/supabase/admin';
 import { revalidatePath } from 'next/cache';
 import { getSession } from '@/lib/auth';
 
@@ -199,7 +200,7 @@ export async function getAllOrders() {
  */
 export async function getCustomerOrders(email: string) {
   try {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAnon
       .from('orders')
       .select('*')
       .eq('customer_email', email.toLowerCase())
