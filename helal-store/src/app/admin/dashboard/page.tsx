@@ -1,4 +1,4 @@
-import { supabase } from '@/utils/supabase/client';
+import { supabaseAdmin as supabase } from '@/utils/supabase/admin';
 import AdminDashboard from '@/components/AdminDashboard';
 import OrdersManagement from '@/components/OrdersManagement';
 import { Product } from '@/types';
