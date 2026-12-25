@@ -6,6 +6,7 @@ import { addProduct, updateProduct, deleteProduct, deleteProductImage, bulkUploa
 import { Product } from '@/types';
 import { Plus, Edit2, Trash2, X, Save, Image as ImageIcon, Upload, XCircle, AlertTriangle, FileSpreadsheet, TrendingUp, DollarSign, Package } from 'lucide-react';
 import * as XLSX from 'xlsx';
+import { compressInputFile } from '@/lib/image-compress';
 
 export default function AdminDashboard({ products }: { products: Product[] }) {
   const [isAdding, setIsAdding] = useState(false);
@@ -14,6 +15,12 @@ export default function AdminDashboard({ products }: { products: Product[] }) {
   const [isPending, startTransition] = useTransition();
   const [uploadStatus, setUploadStatus] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Shrink the photo in the browser before the form uploads it: resize the
+  // longest side to 1024, then WebP at quality 0.8 (see lib/image-compress).
+  const handleImagePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+    void compressInputFile(e.currentTarget);
+  };
 
   // Calculate analytics
   const totalStock = products.reduce((sum, p) => sum + (p.current_stock || p.quantity || 0), 0);
@@ -258,6 +265,7 @@ export default function AdminDashboard({ products }: { products: Product[] }) {
                     name="image" 
                     type="file" 
                     accept="image/*" 
+                    onChange={handleImagePick}
                     className="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-yellow-400 file:text-gray-900 hover:file:bg-yellow-300 cursor-pointer" 
                   />
                 </div>
@@ -348,6 +356,7 @@ export default function AdminDashboard({ products }: { products: Product[] }) {
                             name="image" 
                             type="file" 
                             accept="image/*" 
+                            onChange={handleImagePick}
                             className="text-xs file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:bg-yellow-400 file:text-gray-900" 
                           />
                           <button type="submit" className="mt-1 text-xs bg-green-500 px-2 py-1 rounded hover:bg-green-600">
